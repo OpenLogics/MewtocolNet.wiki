@@ -16,7 +16,7 @@ for (int i = 0; i < testBytes.Length; i++) {
 await interf.WriteByteRange(2500, testBytes);
 ```
 
-## Reading raw byte arrays from registers2
+## Reading raw byte arrays from registers
 
 The byte array definition in the PLC is the same but this time we just want to read back 13 bytes in total.
 
