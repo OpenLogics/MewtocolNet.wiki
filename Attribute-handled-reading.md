@@ -132,6 +132,21 @@ public class YourRegisterClass : RegisterCollectionBase {
 }
 ```
 
+## Attaching the auto poller
+
+> ⚠ This step is needed in order for attribute handling to work
+
+Attach the register collection object and auto poller to the interface before calling the connect method
+
+```C#
+//setting up a new PLC interface and register collection
+MewtocolInterface interf = new MewtocolInterface("192.168.115.5");
+YourRegisterClass registers = new YourRegisterClass();
+
+//attaching the register collection and an automatic poller
+interf.WithRegisterCollection(registers).WithPoller();
+```
+
 ## Writing to the defined registers
 
 > ⚠ When writing to registers never use the property set method, always use one of the SetRegister() methods
