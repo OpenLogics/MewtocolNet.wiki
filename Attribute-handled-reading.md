@@ -12,6 +12,8 @@ This page shows how to handle the second option
 
 Create a new class that derives from `RegisterCollectionBase` and create your register types in there.
 
+> ⚠ Important Note: When setting the property names make sure they dont overlap with manually added register names
+
 Your type definitions get automatically converted into the correct PLC values. Every register you want to poll needs an 
 `[Register()]` attribute in which you can define detailes on what address the register is located in the PLC and as which type it should be read back.
 
@@ -22,12 +24,12 @@ If just the address is defined the type of the property needs to be one of the f
 
 |C# Type|PLC Type|Size|Address Prefix|
 |-------|--------|----|--------------|
-|short|INT|16bit|DT|
-|ushort|UINT|16bit|DT|
-|int|DINT|32bit|DDT|
-|uint|UDINT|32bit|DDT|
-|float|REAL|32bit|DDT|
-|TimeSpan|TIME|32bit|DDT|
+|short|INT/WORD|16bit|DT|
+|ushort|UINT/WORD|16bit|DT|
+|int|DINT/DWORD|32bit|DDT|
+|uint|UDINT/DWORD|32bit|DDT|
+|float|REAL/DWORD32bit|DDT|
+|TimeSpan|TIME/DWORD|32bit|DDT|
 
 ```C#
 //the memory adress of a normal DT or DDT area register
@@ -55,6 +57,24 @@ Strings need an DT adress and a predifined length
 ```C#
 //corresponds to a DT1101 - DT1104 string register in the PLC with (STRING[4])
 [Register(1101, 4)]
+```
+
+### Bitwise reading
+You have the option to read bytes or words bitwise (for status bytes etc).
+You have to options:
+
+**As a BitArray**
+```C#
+[Register(7010)]
+public BitArray TestBitRegister { get; private set; }
+```
+
+**As a single bit**
+```C#
+//register 7010 is a WORD type in the PLC and want bit index 9 to be read
+//also we have to define the bitcount of the target address
+[Register(7010, 9, BitCount.B16)]
+public bool BitValue { get; private set; }
 ```
 
 ### Example class
@@ -112,3 +132,26 @@ public class YourRegisterClass : RegisterCollectionBase {
 }
 ```
 
+## Writing to the defined registers
+
+> ⚠ When writing to registers never use the property set method, always use one of the SetRegister() methods
+
+Make sure the value you want to write is casted to the correct data type and use one of the methods provided:
+
+
+### Sync (don't wait)
+
+```C#
+//adds 10 each time the plc connects to the PLCs INT register
+interf.SetRegister(nameof(registers.TestInt16), (short)(registers.TestInt16 + 10));
+```
+
+### Async (await)
+
+```C#
+//adds 10 each time the plc connects to the PLCs INT register and awaits the operation result
+var res = await interf.SetRegisterAsync(nameof(registers.TestInt16), (short)(registers.TestInt16 + 10));
+if(res) {
+  Console.WriteLine("Register was set");
+}
+```
