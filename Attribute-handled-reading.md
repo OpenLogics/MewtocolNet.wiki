@@ -28,7 +28,7 @@ If just the address is defined the type of the property needs to be one of the f
 |ushort|UINT/WORD|16bit|DT|
 |int|DINT/DWORD|32bit|DDT|
 |uint|UDINT/DWORD|32bit|DDT|
-|float|REAL/DWORD32bit|DDT|
+|float|REAL/DWORD|32bit|DDT|
 |TimeSpan|TIME/DWORD|32bit|DDT|
 
 ```C#
