@@ -8,6 +8,13 @@ and simultaniously handle the communication flow with the PLC you have the follo
 
 This page shows how to handle the second option
 
+## Why sould you use attribute handled reading?
+
+This feature reduces boilerplate code for reading and writing every single register of your PLC.
+Therefore makes it more read- and maintainable. 
+
+In addition to that, every register bound property implements `INotifyPropertyChanged` for easy WPF UI updates.
+
 ## Setting up your registers
 
 Create a new class that derives from `RegisterCollectionBase` and create your register types in there.
