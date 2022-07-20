@@ -33,6 +33,7 @@ If just the address is defined the type of the property needs to be one of the f
 |-------|--------|----|--------------|
 |short|INT/WORD|16bit|DT|
 |ushort|UINT/WORD|16bit|DT|
+|Enum|INT/WORD|16bit|DT|
 |int|DINT/DWORD|32bit|DDT|
 |uint|UDINT/DWORD|32bit|DDT|
 |float|REAL/DWORD|32bit|DDT|
@@ -65,6 +66,19 @@ Strings need an DT adress and a predifined length
 //corresponds to a DT1101 - DT1104 string register in the PLC with (STRING[4])
 [Register(1101, 4)]
 ```
+### Enums
+You can also define an enum and let the library assign it
+```C#
+public enum CurrentState {
+  Undefined = 0,
+  State1 = 1,
+  State2 = 2,
+}
+
+//this will read the integer in DT50 as an enum
+[Register(50)]
+public CurrentState TestEnum { get; set; }
+```
 
 ### Bitwise reading
 You have the option to read bytes or words bitwise (for status bytes etc).
@@ -73,7 +87,7 @@ You have to options:
 **As a BitArray**
 ```C#
 [Register(7010)]
-public BitArray TestBitRegister { get; private set; }
+public BitArray TestBitRegister { get; set; }
 ```
 
 **As a single bit**
@@ -81,7 +95,7 @@ public BitArray TestBitRegister { get; private set; }
 //register 7010 is a WORD type in the PLC and want bit index 9 to be read
 //also we have to define the bitcount of the target address
 [Register(7010, 9, BitCount.B16)]
-public bool BitValue { get; private set; }
+public bool BitValue { get; set; }
 ```
 
 ### Example class
