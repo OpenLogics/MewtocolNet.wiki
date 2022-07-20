@@ -13,6 +13,10 @@ This page shows how to handle the second option
 This feature reduces boilerplate code for reading and writing every single register of your PLC.
 Therefore makes it more read- and maintainable. 
 
+If you define a property the library will try to convert it to an IEC type and read it back as fast as possible.
+
+![img](https://mermaid.ink/svg/pako:eNo9kM9uwjAMxl_F8olJsAfoYdLacp0QcCMcrMS01dKkclykivLuS1k3n_znp--z_UAbHWOBjdDQwrk2AXJ8Xo7cdElZqug9W-1iKCnxFXa7j7mK4c6ioBFkxcD-czOUm0OugIIDv0wD3GImWgoNp7dfh3JRgmpTvboQrR2F3TqsXjYHksRAKWuLZG14_9qfQaeBZ6gvJ1YYJA55kQnu5Ee-moBb7Fl66lw-6bGIGdSWezZY5NSRfBs04Zm5cXCkvHedRsHiRj7xFmnUeJqCxUJl5D-o7ii_p1-p5w_GRmi4)
+
 In addition to that, every register bound property implements `INotifyPropertyChanged` for easy WPF UI updates.
 
 ## Setting up your registers
