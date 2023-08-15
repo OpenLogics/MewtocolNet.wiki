@@ -1,5 +1,8 @@
 # Welcome to the MewtocolNet wiki!
 
+
+*WARNING! THE WIKI IS CURRENTLY NOT UP TO DATE, USE THE EXAMPLES*
+
 Here you can find further information about the library and its functions.
 
 ***
